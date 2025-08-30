@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Next & Cancel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    #next {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #cancel {
+      background: #f44336;
+      color: white;
+      border: none;
+      border-radius: 8px;
+    }
+
+    #output {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>hay twin,pilih salah satuh pliz</h2>
+  <button id="next">Next</button>
+  <button id="cancel">Cancel</button>
+
+  <div id="output"></div>
+
+  <script>
+    let cancelCount = 0;
+    let nextCount = 0;
+
+    const nextBtn = document.getElementById("next");
+    const cancelBtn = document.getElementById("cancel");
+    const output = document.getElementById("output");
+
+    // Daftar kata-kata yang mau ditampilkan
+    const words = [
+      "hay twin",
+      "did you knwo",
+      "dat",
+      "you",
+      "YOU MATTER TWIN,YOUR APPRECIATED,YOUR A GREAT HUMAN ALAIP,DONT GIP AP TWIN,ALRAIT GUDBAI TWIN -RAPH"
+    ];
+
+    // Event untuk tombol Next
+    nextBtn.addEventListener("click", () => {
+      if (nextCount < words.length) {
+        let newWord = document.createElement("p");
+        newWord.textContent = words[nextCount]; // ambil kata sesuai urutan
+        output.appendChild(newWord);
+        nextCount++;
+      } else {
+        alert("SUDHA HEHEH");
+      }
+    });
+
+    // Event untuk tombol Cancel
+    cancelBtn.addEventListener("click", () => {
+      cancelCount++;
+
+      // Membesarkan tombol Next
+      nextBtn.style.transform = "scale(1.6)";
+
+      if (cancelCount >= 5) {
+        cancelBtn.style.display = "none"; // hilangkan tombol Cancel
+      }
+    });
+  </script>
+
+</body>
+</html>
